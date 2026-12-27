@@ -16,12 +16,16 @@ We prove that uniformly estimating the LOCC entanglement cost or any of the four
 | `paper/entanglement_cost_noncomputability_v1.pdf` | Frozen `v1` manuscript PDF (35 pages) |
 | `paper/entanglement_cost_noncomputability.tex` | Public LaTeX source for `v1` |
 | `paper/figures/` | Three vector figure PDFs |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`EntanglementCostNoncomputability`, `14` `.lean` files = `6,442` lines / `5,932` library lines; `10` comparator targets: `6` fully unconditional + `4` hybrid targets using explicit model hypotheses; `0` custom axioms) including `lean/comparator/` and `lean/comparator.json` |
+| `lean/` | Partial Lean 4 formalization with ten checked statements, their assumptions and the comparison files |
 | `SHA256SUMS` | SHA-256 checksums for the manuscript, source, figures, repository metadata, and frozen statement digest |
 
 ## Lean 4 Verification Scope
 
-- **Scope (`10` comparator targets across `14` `.lean` files = `6,442` lines / `5,932` library lines: `6` fully unconditional + `4` hybrid targets derived from explicit model hypotheses/assumptions, `0` custom axioms; quantum channel/state constructions, effective encodings, and full Turing equivalence remain in paper):** We verify in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`), checked with `lake comparator` using `nanoda 0.4.32`, the rational algebra of Lemmas 2.1 and 2.2 (without bit-size bounds); Lemma 3.1 for abstract subadditive word entropies; the Pauli-twirl and white-noise steps of Lemmas 3.3 and 3.4; the matrix and binomial steps of Theorem 1.3; the phase and parameter algebra of Section 5; the matrix inequalities of Section 7; the threshold, amplification, and strong-converse estimates of Section 6; and a non-enumerability lemma reducing to the halting problem. From explicit model hypotheses (`PullbackEntropyModel`, `SharingReductionModel`, `DilutionFidelityModel`, and `HeadlineReductionPackage`), Proposition 3.2, the bounds (1.12)–(1.14), the minimax value `1/2` of Theorem 1.6, and the threshold tests behind Theorem 1.1 are also derived in Lean 4 using only Lean's three standard axioms. The quantum channel and state constructions, the effective encodings, and the full Turing equivalence remain outside the formalization. See [`lean/README.md`](lean/README.md), [`lean/PROOF_MAP.md`](lean/PROOF_MAP.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), and [`lean/VERIFICATION_GUIDE.md`](lean/VERIFICATION_GUIDE.md) for verification instructions and theorem-by-theorem mappings.
+**Partial formalization.** Lean 4 and nanoda 0.4.32 checked the proofs. The ten statements matched their formal specifications in the `lake comparator` check. Six establish supporting results or examples. Four also derive conclusions from model assumptions that include steps of this paper’s own proof.
+
+These results include rational matrix identities, estimates for abstract word entropies, algebraic steps in the sharing and channel arguments, and numerical bounds for amplification and dilution. For Theorem 1.6, Lean verifies the constant 1/2 upper bound and a conditional formula recovering entanglement cost from a more accurate estimator. The quantum constructions, effective encodings, full Turing equivalence and exclusion of better computable estimators remain outside Lean. The [verification summary](lean/README.md) lists each statement and its assumptions.
+
+Lean 4 source: https://github.com/david44hello/paper_entanglement-cost-noncomputability/tree/main/lean
 
 ## How to Verify
 

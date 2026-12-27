@@ -1,89 +1,54 @@
-# Lean 4 Formalization: Quantum Entanglement Cost and One-Way Distillation Rates Are Noncomputable
+<!-- LIVE-LINKS-START -->
+**Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
 
-This directory contains the Lean 4 (`v4.35.0` + Mathlib) formalization of
-*Quantum Entanglement Cost and One-Way Distillation Rates Are Noncomputable*
-(`../paper.tex`, `SHA-256: 5ea1f9323e1dc7e595e4951af82adf5fe299ed75b455e16e272fd96905604ed2`).
+**Partial formalization.** Of ten checked statements, six establish supporting results or examples and four also contain deductions that assume steps of this paper's own proof. Lean leaves the quantum constructions, the effective encodings and the full noncomputability and minimax arguments open.
 
-## Verification Scope: `PROVED` vs `PROVED GIVEN`
+| Check | What it tells the reader | Result |
+| --- | --- | --- |
+| Lean 4 | Lean’s kernel checked the proofs | passed |
+| nanoda | An independent proof checker checked the exported proofs | passed |
+| Comparator | The ten proved statements match their Lean specifications | passed |
 
-Every completed target in the solution library `EntanglementCostNoncomputability` (`Solution`)
-has axiom dependencies that are a subset of Lean's three standard axioms (`propext`,
-`Classical.choice`, `Quot.sound`), with `0` `sorry`, `0` `admit`, `0` `native_decide`, `0` custom
-`axiom`, and `0` warnings. (The frozen specification file `comparator/Challenge.lean`
-intentionally holds the `sorry`-stubbed target statements verified against `Solution` by
-`lake comparator`.)
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_entanglement-cost-noncomputability/
 
-### Targets Overview
+<!-- LIVE-LINKS-END -->
 
-- **`nv_witnesses_and_interface_sanity`** (`PROVED`, unconditional): Non-vacuity consistency
-  witnesses inhabiting every typed interface (`SubadditiveWordEntropy`, `PullbackEntropyModel`,
-  `SharingReductionModel`, `DilutionFidelityModel`, and `HeadlineReductionPackage` with both
-  halting and nonhalting branches — proving interface consistency, not undecidability), plus
-  Section 5.1 parameter identities at `ℓ = 10`.
-- **`t01_rational_psd_factorization_stinespring_and_clifford`** (`PROVED`, unconditional — Section
-  2, Lemmas 2.1–2.2): Base-4 sum-of-squares decomposition, exact rational PSD Gram factorization
-  `G = W * Wᵀ` over `ℚ` (existence; algorithmic bit-length bounds are outside this type), rational
-  Stinespring isometry & normalized orthogonal projection, flat-marginal purification density
-  matrix `(2.4)`, and real Clifford conjugation rationality.
-- **`t02_channel_subadditivity_tv_lipschitz_and_rational_net`** (`PROVED`, unconditional on
-  abstract `SubadditiveWordEntropy` — Section 3, Lemma 3.1): Fekete subadditivity of `n g_n(λ)`,
-  TV-Lipschitzness `(3.5)`, rational-grid rounding into `Δ_M`, and rational-net infimum `(3.6)`.
-  (Specializing to the paper's channel output entropy requires supplying the `SubadditiveWordEntropy`
-  word-entropy laws externally.)
-- **`t03_pauli_key_exchange_and_blockwise_ef_pullback`** (`PROVED` matrix algebra + `PROVED GIVEN
-  PullbackEntropyModel` — Section 3, Proposition 3.2 & Lemmas 3.3–3.4): Unconditional multi-qubit
-  real Pauli orthogonality and uniform depolarization twirl over `ℚ` `(3.16)`, flat-marginal
-  Pauli-key-exchange matrix `(3.19)`–`(3.20)` with normalized-projection preservation, quadratic-form
-  strict positivity & norm bound `(3.23)`, plus `modelEF / n = g_n(λ)` and Fekete convergence
-  deduced given the `PullbackEntropyModel` concavity/twirling assumptions.
-- **`t04_sharing_sandwich_moore_penrose_and_depolarization`** (`PROVED` steering/binomial/positivity
-  + `PROVED GIVEN SharingReductionModel` — Section 4, Theorem 1.3): Unconditional complex
-  Moore–Penrose steering POVM `(4.1)`–`(4.2)`, exact binomial subset-size expectation, and
-  full-rank positivity `(4.14)`, plus the block-level, asymptotic, and Bob-depolarization
-  sandwiches `(1.12)`–`(1.14)` deduced given `SharingReductionModel` (which assumes the steering
-  lower bound, cyclic strong subadditivity upper bound, and subset-depolarization entropy inputs).
-- **`t05_linear_fixed_point_pauli_covariance_and_entropy_balance`** (`PROVED`, unconditional —
-  Section 5, Lemmas 5.1–5.3 algebraic/operator core): Exact switched-sector Pauli covariance
-  `Z(y + c) P Z(y)ᴴ = ± Z(c) P` `(5.6)` with diagonal bra-ket phase cancellation, Section 5.1
-  parameter identities & bounds `(5.1)`–`(5.4)`, Section 5.3 net-loss table, eventual positivity
-  of all four error coefficients in `(5.13)` with algebraic deduction of `(5.7)`, and Lemma 5.3
-  Bell upper bound algebra `(5.14)`–`(5.15)`.
-- **`t06_powers_stormer_sqrt_and_polar_grid_bounds`** (`PROVED`, unconditional — Section 7, Lemmas
-  7.1 & 7.3 analytic/operator engines): Self-contained Powers–Størmer/BKS operator square-root
-  inequality `‖A − B‖_op² ≤ ‖A² − B²‖_op` `(7.3)`, scalar `(1 + x)^{-1/2}` bound, abstract
-  seminormed-ring perturbation inequalities corresponding to Stiefel `(7.8)` and POVM `(7.10)`,
-  unnormalized entropy scaling `(7.2)`, and `η(x) = −x log₂ x` continuity modulus.
-- **`t07_halting_reduction_amplification_and_blocklengths`** (`PROVED`, unconditional — Section
-  6.1–6.3 scalar reduction engines): Halting-reduction threshold separation, `o(log d)`
-  tensor-power amplification, the denominator estimate `(6.4)` and amplification limit `(6.7)` for
-  `o(√(log d))` coupling (the physical flag-coupling construction `(6.5)`–`(6.6)` lies outside the
-  proved component), and Corollary 1.5 numerical cutoff implications for both one-way rates `(6.8)`
-  and entanglement of formation (existence of hard physical states is not proved here).
-- **`t08_dilution_strong_converse_and_minimax_half`** (`PROVED` exponential/polynomial bounds +
-  `PROVED GIVEN DilutionFidelityModel` — Section 6.4, Theorem 1.6): Unconditional Azuma–Hoeffding
-  `cosh u ≤ exp(u²/2)` and tilt algebra `(6.10)`, the explicit finite-grid product bound `(6.12)`
-  (the least-squares polynomial construction itself is not formalized), binary-measurement fidelity
-  decay `(6.14)`, constant `1/2` error bound, and rational-rate sharp `1/2` minimax supremum
-  recovery deduced given the `DilutionFidelityModel` strong-converse and achievability axioms.
-- **`t09_semicomputability_binary_search_and_headline_assembly`** (`PROVED` bisection & Mathlib
-  halting non-RE endpoint + `PROVED GIVEN HeadlineReductionPackage`): Unconditional numerical
-  binary-search bracket on `[0, B]` (Theorem 7.4(2)), positive tolerance extraction, and
-  `ComputablePred.halting_problem_not_re` non-RE exclusion for any predicate on
-  `Nat.Partrec.Code × ℕ` projecting to non-halting at input `0`; plus explicit oracle-bound
-  threshold equivalences (for `E_C` with `o(log d)` and fixed `F_kind ∈ {Dto, Kto, Jto, Ddisc}` on
-  `C_δ` with `o(√(log d))`) and Corollary 1.5 numerical cutoff implications deduced given
-  `HeadlineReductionPackage`. Note: abstract `Machine` and `State` have no effective encodings in
-  `HeadlineReductionPackage` (`sharedState`/`sharedShift` are supplied for all abstract states,
-  whereas §6.2 only uses grid states); constructing the quantum state family, realizing the
-  package, and linking oracle queries algorithmically to Turing machines remain external, so no
-  end-to-end Turing-degree or operational noncomputability claim follows solely from these Lean
-  types. The `Bool` witness in `nv` shows interface consistency and does not identify `Halts` with
-  Mathlib's halting set.
+Theorem numbers as in version 1 of the paper.
 
-## Building & Checking
+# Quantum Entanglement Cost and One-Way Distillation Rates Are Noncomputable
+
+[Paper](../paper/entanglement_cost_noncomputability_v1.pdf) · [Source](../paper/entanglement_cost_noncomputability.tex) · [Formal statements](comparator/Challenge.lean) · [Definitions](EntanglementCostNoncomputability/Definitions.lean) · [Proof map](PROOF_MAP.md)
+
+Theorems 1.1–1.4, Corollary 1.5 and Theorem 1.6 remain incomplete in Lean as stated. In particular, the proof for Theorem 1.6 recovers entanglement cost as a supremum given a sufficiently accurate estimator and model assumptions. The argument excluding computable estimators with error below 1/2 remains in the paper. Theorem 7.4 also requires an effective enumeration and an oracle algorithm.
+
+## Six supporting statements
+
+The identifiers below match the [list of declarations](CLAIM_MAP.tsv). Each statement is proved in its stated setting. Applying an abstract estimate to a particular quantum channel can require further work.
+
+| Statement | What Lean proves |
+| --- | --- |
+| `nv` | Examples satisfying the five sets of assumptions and two parameter identities. The example for halting uses a Boolean flag. |
+| `t01` | Rational positive semidefinite factorization, Stinespring and purification matrix identities, and rationality under Clifford conjugation in Lemmas 2.1–2.2. Bit-size bounds are omitted. |
+| `t02` | Convergence, total variation bounds and rational grids in Lemma 3.1 for abstract word entropies satisfying the nonnegativity, subadditivity, permutation and Hamming bounds in `SubadditiveWordEntropy`. The channel instance remains open. |
+| `t05` | The phase cancellation and parameter algebra of Section 5. The final scalar deductions use the inequalities in (5.13) and (5.15) as premises. They leave the channel construction and entropy estimates open. |
+| `t06` | The matrix square-root inequality, perturbation estimates and scalar entropy bounds in Section 7. The effective optimization over quantum measurements remains open. |
+| `t07` | Numerical threshold, amplification and finite-cutoff estimates from Section 6. These do not construct the states of Corollary 1.5. |
+
+## Four statements with additional model assumptions
+
+- **`t03`** proves Pauli matrix identities, flat marginals, projection preservation and noise estimates. For Proposition 3.2, `PullbackEntropyModel` supplies a lower bound for every ensemble and an ensemble attaining the bound. Lean derives the block identity and limit in the model.
+- **`t04`** proves steering matrix identities, the binomial expectation and positivity after mixing. For Theorem 1.3, `SharingReductionModel` supplies steering and entropy bounds, the rate inequalities and the effect of depolarization. Lean derives (1.12)–(1.14), with the relevant limits assumed for (1.13).
+- **`t08`** proves scalar exponential, product and fidelity estimates and the error bound for the constant guess 1/2. Given the fidelity bounds, tensor-power law, strong converse and achievability in `DilutionFidelityModel`, an estimator with error below 1/2 yields a rational-rate test and the supremum formula. The proof does not establish the strong converse for the physical states.
+- **`t09`** proves a bisection bound, a tolerance estimate and a separate result on recursive enumerability using Mathlib’s halting problem. Given `HeadlineReductionPackage`, it also proves threshold tests for entanglement cost and for the four one-way rates on the promised class, along with cutoff bounds. The model assumes the halting and nonhalting estimates, grid approximation, rate laws and sharing construction, including the promise and dimension bounds. The tests use given approximations and power choices satisfying the stated error budgets. The abstract machines and states have no effective encoding in these proofs.
+
+The model assumptions are theorem parameters. The ten proofs use no custom axioms. Their axiom dependencies are contained in Lean’s three standard axioms. The comparison file holds the statements as placeholders. [Solution.lean](comparator/Solution.lean) imports the proved declarations.
+
+## Reproducing the checks
+
+From this directory, with Lean 4.35.0 and Mathlib 4.35.0, run the following commands. The [verification guide](VERIFICATION_GUIDE.md) explains each check.
 
 ```bash
-cd lean
+sha256sum -c FROZEN_STATEMENTS_SHA256SUMS
 lake build --no-cache EntanglementCostNoncomputability
 lake env lean PrintAxioms.lean
 lake --no-cache comparator --config=comparator.json
